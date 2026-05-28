@@ -7,44 +7,25 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import br.com.vinicarpes.japassei.ui.theme.JaPasseiTheme
+import br.com.vinicarpes.designsystem.theme.JaPasseiTheme
+import br.com.vinicarpes.home.ui.ExamInfo
+import br.com.vinicarpes.home.ui.HomeScreen
+import br.com.vinicarpes.home.ui.HomeState
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            JaPasseiTheme {
+            JaPasseiTheme(darkTheme = true) {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+                    HomeScreen(
                         modifier = Modifier.padding(innerPadding),
+                        state = HomeState(examInfo = ExamInfo("15 jun", "13:00", "Florianópolis")),
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(
-    name: String,
-    modifier: Modifier = Modifier,
-) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier,
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    JaPasseiTheme {
-        Greeting("Android")
     }
 }
